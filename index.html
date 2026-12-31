@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ข้ามปีไปด้วยกันนะ</title>
+<meta name="claude:search" content="หน้าการ์ดอวยพรปีใหม่ 2027 แบบโรแมนติกภาษาไทย กดค้างให้นาฬิกาถึงเที่ยงคืน ดูพลุ แตะโคมลอย และเปิดจดหมาย พร้อมเพลง Canon in D ธีมคืนข้ามปีสีน้ำเงินอมเขียวกับแสงโคมสีอำพัน">
+<link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@700&family=Mali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky1:#fde4cf;--sky2:#f6b7a8;--ink:#3a1f3d;--glow:#b4531a;--paper:#fffaf0;--paperink:#40283a;--coral:#c93c5c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky1:#06232e;--sky2:#17485a;--ink:#fff2dc;--glow:#ffbd59;--coral:#ff7b93;color-scheme:dark}}
+:root[data-theme="dark"]{--sky1:#06232e;--sky2:#17485a;--ink:#fff2dc;--glow:#ffbd59;--coral:#ff7b93;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:Mali,'Sarabun',sans-serif;color:var(--ink);background:linear-gradient(var(--sky1),var(--sky2)) fixed;overflow-x:hidden;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#mute{position:fixed;top:0;right:0;z-index:2;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;font-size:1rem}
+section{position:relative;z-index:1;display:none;min-height:100%;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px}
+section.on{display:flex}
+h1{font:700 clamp(2.4rem,11vw,4.5rem)/1.5 Charmonman,cursive;color:var(--glow)}
+p{font-size:1.15rem;line-height:1.8;max-width:30em}
+button{font:600 1.1rem Mali,sans-serif;cursor:pointer;border:0;color:inherit;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
+.go{background:var(--coral);color:var(--sky1);padding:14px 32px;border-radius:40px}
+.hide{visibility:hidden}
+#clock{--p:0;width:min(68vw,260px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--glow) calc(var(--p)*1turn),#8884 0);padding:10px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#clock span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--sky1);font:600 2.3rem Mali,sans-serif;font-variant-numeric:tabular-nums}
+.lanterns{display:flex;gap:6vw;justify-content:center;align-items:flex-start}
+.lantern{width:min(23vw,110px);height:min(31vw,148px);border-radius:45% 45% 22% 22%;background:radial-gradient(circle at 50% 88%,#fff4c2,#ffb347 35%,#e2603f);box-shadow:0 0 34px #ffa84088;animation:float 3.5s ease-in-out infinite alternate;color:#3a1608;font-size:1.8rem;transition:opacity .4s}
+.lantern:nth-child(2){margin-top:34px;animation-delay:-1.7s}
+.lantern.lit{opacity:.45}
+@keyframes float{to{transform:translateY(-14px)}}
+#reason{min-height:4em}
+#env{width:min(76vw,300px);aspect-ratio:3/2;border-radius:10px;background:linear-gradient(to bottom right,transparent 49.6%,#e9cfa8 50%) left/50% 62% no-repeat,linear-gradient(to bottom left,transparent 49.6%,#e9cfa8 50%) right/50% 62% no-repeat,#f7e3c1;position:relative;box-shadow:0 14px 30px #0005}
+#env::after{content:"♥";position:absolute;left:50%;top:54%;translate:-50% -50%;font-size:3rem;color:#c93c5c}
+#letter{background:var(--paper);color:var(--paperink);width:min(100%,420px);border-radius:6px;padding:28px 24px;text-align:left;white-space:pre-line;min-height:320px;box-shadow:0 18px 40px #0005}
+.bigheart{font-size:6rem;line-height:1.2;filter:drop-shadow(0 0 24px #ff7b93);animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.14)}}
+.rise{position:fixed;bottom:-10%;z-index:0;pointer-events:none;animation:rise 7s linear infinite both}
+@keyframes rise{to{transform:translateY(-120vh) rotate(20deg)}}
+@media(prefers-reduced-motion:reduce){.lantern,.bigheart,.rise{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<button id="mute">♫ ปิดเพลง</button>
+
+<section class="on" id="s1">
+  <p>อีกนิดเดียวจะข้ามปีแล้ว<br>กดนาฬิกาค้างไว้ พาเราไปถึงเที่ยงคืนกัน</p>
+  <button id="clock" aria-label="กดค้างเพื่อหมุนเวลาไปเที่ยงคืน"><span id="time">23:59:00</span></button>
+</section>
+
+<section id="s2">
+  <h1>สุขสันต์ปีใหม่<br><span id="year"></span></h1>
+  <p id="hello"></p>
+  <button class="go" data-to="s3">มีโคมมาฝาก</button>
+</section>
+
+<section id="s3">
+  <p>แตะโคมให้ครบทั้ง 3 ดวงนะ</p>
+  <div class="lanterns">
+    <button class="lantern" aria-label="โคมดวงที่ 1">♡</button>
+    <button class="lantern" aria-label="โคมดวงที่ 2">♡</button>
+    <button class="lantern" aria-label="โคมดวงที่ 3">♡</button>
+  </div>
+  <p id="reason" aria-live="polite"></p>
+  <button class="go hide" id="toLetter" data-to="s4">ยังมีอีกอย่าง</button>
+</section>
+
+<section id="s4">
+  <p>จดหมายฉบับแรกของปี แตะเพื่อเปิด</p>
+  <button id="env" aria-label="เปิดจดหมาย"></button>
+</section>
+
+<section id="s5">
+  <div id="letter"></div>
+  <button class="go" id="toEnd">หน้าสุดท้ายแล้วนะ 💖</button>
+</section>
+
+<section id="s6">
+  <div class="bigheart">💞</div>
+  <h1>สวัสดีปีใหม่<br>2027</h1>
+  <p>ปีใหม่นี้ และปีต่อ ๆ ไป<br>อยู่ด้วยกันแบบนี้นะอ้วง 🐷</p>
+  <button class="go" id="again">จุดพลุให้เราอีกรอบ</button>
+</section>
+
+<script>
+// แก้ข้อความตรงนี้ได้เลย
+const CONFIG={
+  year:2027,
+  hello:"เค้าบอกเธอคนแรกเลยน้าาอ้วงง🐷",
+  reasons:[
+    "ขอให้ปีนี้เธอยิ้มได้บ่อยกว่าปีก่อน และขอให้เหตุผลที่ยิ้มได้มีเค้าเป็นสมการ😊",
+    "วันไหนเหนื่อยไม่ต้องเก่งก็ได้มาพักตรงนี้ได้เสมอนะจ้ะ😘",
+    "ไม่มีเธอเค้ากิงข้าวมะแซ่บเยย ช่วยอยู่กับเค้านานๆน้าา💖"
+  ],
+  letter:"ถึงคนเก่งของเค้า\n\nปีที่ผ่านมามีทั้งวันที่ง่ายและวันที่ยาก แต่พอมีเธออยู่ด้วย มันทำให้เค้ารู้ว่าไม่ว่าจะมีวันที่ง่ายหรือวันที่ยาก วันที่เค้าอยากมีที่สุดก็คือวันที่มีเธอยู่ข้างๆ นี่ก็เป็นอีกปีแล้วที่เค้าได้อยู่กับเตงและเป็นไปได้ช่วยอยู่กับเค้าปายนานๆน้าอ้วงเราจะได้สร้างความทรงจำที่ดีด้วยกันต่อไปน้า\n\nรักเตงเสมอจากเค้าเอง🥰"
+};
+const $=id=>document.getElementById(id);
+
+// เพลง Canon in D (Pachelbel) สังเคราะห์ในเครื่อง
+const CHORDS=[[50,57,62,66],[45,52,57,61],[47,54,59,62],[42,49,54,57],[43,50,55,59],[38,45,50,54],[43,50,55,59],[45,52,57,61]];
+const MEL=[[78,76,74,73,71,69,71,73],[74,73,71,69,67,66,67,64],[62,66,69,67,66,62,66,64,62,59,62,69,67,71,69,67]];
+let ac,master,beat=0,next=0,muted=false;
+function note(n,t,d,vol){const o=ac.createOscillator(),a=ac.createGain();o.type='triangle';o.frequency.value=440*2**((n-69)/12);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(vol,t+.02);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a);a.connect(master);o.start(t);o.stop(t+d)}
+function schedule(){
+  if(ac.state!=='running')return;
+  if(next<ac.currentTime)next=ac.currentTime+.05;
+  while(next<ac.currentTime+.3){
+    const s=beat%4,c=(beat>>2)%8,m=MEL[(beat>>5)%3];
+    note(CHORDS[c][s],next,1.2,.09);
+    if(m.length===8){if(!s)note(m[c],next,1.9,.16)}else if(s%2===0)note(m[c*2+s/2],next,1,.16);
+    beat++;next+=.42;
+  }
+}
+function music(){
+  if(!ac){
+    try{navigator.audioSession.type='playback'}catch(e){}
+    ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination);setInterval(schedule,100);
+  }
+  if(ac.state!=='running')ac.resume();
+}
+['pointerdown','pointerup','touchend','click','keydown'].forEach(e=>addEventListener(e,music));
+$('mute').onclick=()=>{music();muted=!muted;master.gain.value=muted?0:1;$('mute').textContent=muted?'♫ เปิดเพลง':'♫ ปิดเพลง'};
+const show=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
+$('year').textContent=CONFIG.year;
+$('hello').textContent=CONFIG.hello;
+document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>show(b.dataset.to));
+
+const cv=$('fx'),g=cv.getContext('2d');let bits=[],running=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}
+size();addEventListener('resize',size);
+function burst(){
+  const x=cv.width*(.15+Math.random()*.7),y=cv.height*(.1+Math.random()*.4),c=['#ffbd59','#ff5d7d','#4fd1c5','#b98cff'][Math.random()*4|0];
+  for(let i=0;i<60;i++){const a=Math.random()*6.283,v=1+Math.random()*4;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}
+  if(!running){running=true;tick()}
+}
+function tick(){
+  g.clearRect(0,0,cv.width,cv.height);
+  bits=bits.filter(p=>p.l>0);
+  for(const p of bits){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.98;p.l-=.012;g.globalAlpha=Math.max(p.l,0);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2.6,0,7);g.fill()}
+  if(bits.length)requestAnimationFrame(tick);else running=false;
+}
+const party=()=>{for(let i=0;i<8;i++)setTimeout(burst,i*320)};
+
+const clock=$('clock');let held=false,prog=0,last=0,done=false;
+function step(t){
+  if(done)return;
+  const dt=Math.min(t-last,50);last=t;
+  prog=Math.max(0,Math.min(1,prog+(held?dt/2500:-dt/1500)));
+  clock.style.setProperty('--p',prog);
+  $('time').textContent=prog>=1?'00:00:00':'23:59:'+String(Math.floor(prog*60)).padStart(2,'0');
+  if(prog>=1){done=true;setTimeout(()=>{show('s2');party()},500);return}
+  if(held||prog>0)requestAnimationFrame(step);
+}
+function hold(v){if(v===held||done)return;held=v;if(v){last=performance.now();requestAnimationFrame(step)}}
+clock.onpointerdown=e=>{clock.setPointerCapture(e.pointerId);hold(true)};
+clock.onpointerup=clock.onpointercancel=()=>hold(false);
+clock.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();hold(true)}};
+clock.onkeyup=()=>hold(false);
+clock.oncontextmenu=e=>e.preventDefault();
+
+document.querySelectorAll('.lantern').forEach((l,i)=>l.onclick=()=>{
+  l.classList.add('lit');l.textContent='♥';
+  $('reason').textContent=CONFIG.reasons[i];
+  if(document.querySelectorAll('.lit').length===3)$('toLetter').classList.remove('hide');
+});
+
+let typer;
+$('env').onclick=()=>{
+  show('s5');let i=0;const box=$('letter'),chars=Array.from(CONFIG.letter);
+  clearInterval(typer);box.textContent='';
+  typer=setInterval(()=>{box.textContent+=chars[i++];if(i>=chars.length){clearInterval(typer);party()}},45);
+};
+$('again').onclick=party;
+$('toEnd').onclick=()=>{
+  clearInterval(typer);show('s6');party();
+  for(let k=0;k<24;k++){const h=document.createElement('span');h.className='rise';h.textContent=['💗','🏮','✨'][k%3];h.style.left=Math.random()*94+'%';h.style.animationDelay=Math.random()*6+'s';document.body.appendChild(h)}
+};
+</script>
+</body>
+</html>
